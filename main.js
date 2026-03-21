@@ -8,7 +8,7 @@ const observerOptions = {
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.classList.add('active');
+            entry.target.classList.add('visible');
         }
     });
 }, observerOptions);
@@ -54,16 +54,16 @@ document.addEventListener('DOMContentLoaded', () => {
         item.classList.remove('active');
         
         item.addEventListener('click', () => {
-            const isActive = item.classList.contains('active');
+            const isOpen = item.classList.contains('open');
             
             // Close all items
             faqItems.forEach(other => {
-                other.classList.remove('active');
+                other.classList.remove('open');
             });
             
-            // Toggle current if it wasn't active
-            if (!isActive) {
-                item.classList.add('active');
+            // Toggle current if it wasn't open
+            if (!isOpen) {
+                item.classList.add('open');
             }
         });
     });
