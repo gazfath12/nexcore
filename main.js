@@ -19,11 +19,9 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 const header = document.querySelector('header');
 window.addEventListener('scroll', () => {
     if (window.scrollY > 50) {
-        header.style.padding = '10px 0';
-        header.style.background = 'rgba(5, 5, 7, 0.95)';
+        header.classList.add('scrolled');
     } else {
-        header.style.padding = '15px 0';
-        header.style.background = 'rgba(255, 255, 255, 0.03)';
+        header.classList.remove('scrolled');
     }
 });
 
